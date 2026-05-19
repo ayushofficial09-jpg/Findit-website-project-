@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindIt GU — Campus Recovery Network</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Sora:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ============================================================
+     LOADER
+============================================================ -->
+<div id="loader" class="loader">
+  <div class="loader-content">
+    <div class="loader-logo">
+      <img src="logo_guni.png" alt="Ganpat University logo" width="64" height="64" />
+    </div>
+    <div class="loader-wordmark">FindIt <span>GU</span></div>
+    <div class="loader-tagline">Campus Recovery Network · Ganpat University</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+    <div class="loader-status" id="loaderStatus">Initializing…</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MAIN SITE WRAPPER
+============================================================ -->
+<div id="site" class="site hidden">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#" onclick="showView('landing')">
+        <img src="logo_guni.png" alt="Ganpat University logo" width="28" height="28" />
+        <span>FindIt <strong>GU</strong></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#" class="nav-link active" data-view="landing">Home</a>
+        <a href="#" class="nav-link" data-view="feed">Feed</a>
+        <a href="#" class="nav-link" data-view="feed" data-filter="lost">Lost Items</a>
+        <a href="#" class="nav-link" data-view="feed" data-filter="found">Found Items</a>
+        <a href="#" class="nav-link" data-view="leaderboard">Leaderboard</a>
+        <a href="#" class="nav-link" data-view="dashboard">My Activity</a>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" id="notifBtn" onclick="toggleNotifications()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge" id="notifBadge">3</span>
+        </button>
+        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">
+          <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn btn-sm btn-outline" onclick="openAuth('login')">Sign In</button>
+        <button class="btn btn-sm btn-primary" onclick="showPostModal()">+ Post Item</button>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- NOTIFICATIONS PANEL -->
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-header">
+      <span>Notifications</span>
+      <button onclick="markAllRead()">Mark all read</button>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+  </div>
+
+  <!-- ============================================================
+       VIEWS CONTAINER
+  ============================================================ -->
+
+  <!-- LANDING VIEW -->
+  <div class="view active" id="view-landing">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+        <div class="hero-grid-lines"></div>
+      </div>
+      <div class="hero-inner container">
+        <div class="hero-text">
+          <div class="hero-badge">
+            <span class="live-dot"></span> Live Platform · Ganpat University
+          </div>
+          <h1 class="hero-title">
+            Your Lost Items<br/><em>Find Their Way</em><br/>Back to You
+          </h1>
+          <p class="hero-sub">
+            The official campus recovery network powered by AI matching. Report, discover, and reclaim lost belongings across Ganpat University's campus.
+          </p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary btn-lg" onclick="showView('feed')">Browse Lost Items</button>
+            <button class="btn btn-ghost btn-lg" onclick="showPostModal()">Report an Item</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card hero-card-main">
+            <div class="hc-header">
+              <div class="hc-dot hc-dot-green"></div>
+              <span>AI Match Found</span>
+            </div>
+            <div class="hc-body">
+              <div class="hc-img-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <div class="hc-info">
+                <div class="hc-name">MacBook Pro 14"</div>
+                <div class="hc-loc">📍 Library, 3rd Floor</div>
+                <div class="hc-match">98% Match Confidence</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-card hero-card-stat hero-card-stat-1">
+            <div class="stat-num" data-count="2847">0</div>
+            <div class="stat-lbl">Items Recovered</div>
+          </div>
+          <div class="hero-card hero-card-stat hero-card-stat-2">
+            <div class="stat-num" data-count="412">0</div>
+            <div class="stat-lbl">Active Searches</div>
+          </div>
+          <div class="hero-card hero-card-activity">
+            <div class="ha-dot"></div>
+            <span>Wallet reunited · 2min ago</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stats container">
+        <div class="hs-item">
+          <div class="hs-num" data-count="5923">0</div>
+          <div class="hs-lbl">Items Reported</div>
+        </div>
+        <div class="hs-divider"></div>
+        <div class="hs-item">
+          <div class="hs-num" data-count="2847">0</div>
+          <div class="hs-lbl">Successfully Recovered</div>
+        </div>
+        <div class="hs-divider"></div>
+        <div class="hs-item">
+          <div class="hs-num" data-count="412">0</div>
+          <div class="hs-lbl">Active Searches</div>
+        </div>
+        <div class="hs-divider"></div>
+        <div class="hs-item">
+          <div class="hs-num" data-count="3201">0</div>
+          <div class="hs-lbl">Students Helped</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE ACTIVITY TICKER -->
+    <section class="ticker-wrap">
+      <div class="ticker-label">LIVE</div>
+      <div class="ticker-track" id="tickerTrack"></div>
+    </section>
+
+    <!-- FEATURED LOST -->
+    <section class="section container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Recently Reported</div>
+          <h2 class="section-title">Lost Items</h2>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="showView('feed','lost')">View All →</button>
+      </div>
+      <div class="cards-grid" id="featuredLostGrid"></div>
+    </section>
+
+    <!-- FEATURED FOUND -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Recently Found</div>
+            <h2 class="section-title">Found Items</h2>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="showView('feed','found')">View All →</button>
+        </div>
+        <div class="cards-grid" id="featuredFoundGrid"></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section container">
+      <div class="section-header center">
+        <div>
+          <div class="section-eyebrow">Simple Process</div>
+          <h2 class="section-title">How FindIt GU Works</h2>
+          <p class="section-desc">Three steps to reunite you with your belongings</p>
+        </div>
+      </div>
+      <div class="hiw-grid">
+        <div class="hiw-card reveal">
+          <div class="hiw-num">01</div>
+          <div class="hiw-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <h3>Report the Item</h3>
+          <p>Post a detailed report with photos, description, and location. Takes under 60 seconds.</p>
+        </div>
+        <div class="hiw-card reveal" style="--delay:.1s">
+          <div class="hiw-num">02</div>
+          <div class="hiw-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <h3>AI Finds Matches</h3>
+          <p>Our AI cross-references all reports and surfaces high-confidence matches automatically.</p>
+        </div>
+        <div class="hiw-card reveal" style="--delay:.2s">
+          <div class="hiw-num">03</div>
+          <div class="hiw-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Safe Recovery</h3>
+          <p>Connect securely, verify ownership, and arrange pickup at official campus drop points.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI MATCH PREVIEW -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="ai-preview">
+          <div class="ai-preview-text">
+            <div class="section-eyebrow light">Intelligent Matching</div>
+            <h2 class="section-title light">AI That Works<br/>While You Sleep</h2>
+            <p class="ai-preview-desc">Our matching engine analyses titles, descriptions, categories, locations, and timestamps to surface connections humans would miss.</p>
+            <ul class="ai-features">
+              <li><span class="af-check">✓</span> Cross-references 10+ data points per item</li>
+              <li><span class="af-check">✓</span> Sends instant email notifications</li>
+              <li><span class="af-check">✓</span> Confidence scoring from 0–100%</li>
+              <li><span class="af-check">✓</span> Learns from successful recoveries</li>
+            </ul>
+            <button class="btn btn-primary btn-lg" onclick="showView('feed')">See Live Matches</button>
+          </div>
+          <div class="ai-preview-visual">
+            <div class="ai-card">
+              <div class="ai-card-header">
+                <span class="ai-spark">✦</span> AI Match Engine
+                <span class="ai-live-badge">ACTIVE</span>
+              </div>
+              <div class="ai-match-row">
+                <div class="amr-item">
+                  <div class="amr-thumb lost-thumb">L</div>
+                  <div><div class="amr-name">Blue Backpack</div><div class="amr-loc">Block C Hostel</div></div>
+                </div>
+                <div class="amr-connector">
+                  <div class="amr-pct">94%</div>
+                  <div class="amr-line"></div>
+                </div>
+                <div class="amr-item">
+                  <div class="amr-thumb found-thumb">F</div>
+                  <div><div class="amr-name">Blue Backpack</div><div class="amr-loc">Library Entrance</div></div>
+                </div>
+              </div>
+              <div class="ai-match-row" style="opacity:.6">
+                <div class="amr-item">
+                  <div class="amr-thumb lost-thumb">L</div>
+                  <div><div class="amr-name">Student ID Card</div><div class="amr-loc">Cafeteria</div></div>
+                </div>
+                <div class="amr-connector">
+                  <div class="amr-pct">87%</div>
+                  <div class="amr-line"></div>
+                </div>
+                <div class="amr-item">
+                  <div class="amr-thumb found-thumb">F</div>
+                  <div><div class="amr-name">ID Card Found</div><div class="amr-loc">Main Gate</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section container">
+      <div class="section-header center">
+        <div>
+          <div class="section-eyebrow">Student Stories</div>
+          <h2 class="section-title">Belongings Returned,<br/>Stories Told</h2>
+        </div>
+      </div>
+      <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </section>
+
+    <!-- CAMPUS SAFETY -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header center">
+          <div>
+            <div class="section-eyebrow">Your Safety Matters</div>
+            <h2 class="section-title">Campus Safety Guidelines</h2>
+          </div>
+        </div>
+        <div class="safety-grid">
+          <div class="safety-card">
+            <div class="safety-icon">🛡️</div>
+            <h4>Meet at Official Spots</h4>
+            <p>Always arrange exchanges at designated campus drop-points: Security Office, Library Front Desk, or Student Affairs.</p>
+          </div>
+          <div class="safety-card">
+            <div class="safety-icon">🔍</div>
+            <h4>Verify Before Claiming</h4>
+            <p>Ask ownership verification questions. Never hand over items without proper identification confirmation.</p>
+          </div>
+          <div class="safety-card">
+            <div class="safety-icon">🚨</div>
+            <h4>Report Suspicious Posts</h4>
+            <p>Use the report button on any suspicious listing. Our moderation team reviews flagged items within 2 hours.</p>
+          </div>
+          <div class="safety-card">
+            <div class="safety-icon">✉️</div>
+            <h4>Use Official Email Only</h4>
+            <p>Contact through our official support email. Never share personal numbers publicly — use our secure email system to protect your privacy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <img src="logo_guni.png" alt="Gangotri University logo" width="24" height="24" />
+              FindIt <strong>GU</strong>
+            </div>
+            <p class="footer-tagline">Official Lost & Found Platform<br/>Gangotri University</p>
+            <div class="footer-socials">
+              <a href="#" class="footer-social">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+              </a>
+              <a href="#" class="footer-social">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <div class="footer-col-title">Platform</div>
+            <a href="#" class="footer-link" onclick="showView('feed')">Browse Feed</a>
+            <a href="#" class="footer-link" onclick="showView('feed','lost')">Lost Items</a>
+            <a href="#" class="footer-link" onclick="showView('feed','found')">Found Items</a>
+            <a href="#" class="footer-link" onclick="showView('leaderboard')">Leaderboard</a>
+          </div>
+          <div class="footer-col">
+            <div class="footer-col-title">Support</div>
+            <a href="#" class="footer-link">Help Center</a>
+            <a href="#" class="footer-link">Safety Guidelines</a>
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms of Use</a>
+          </div>
+          <div class="footer-col">
+            <div class="footer-col-title">Contact</div>
+            <a href="mailto:findit.supportguni@gmail.com" class="footer-link">findit.supportguni@gmail.com</a>
+            <a href="#" class="footer-link">Security Office: Ext. 200</a>
+            <a href="#" class="footer-link">Student Affairs: Block A</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 FindIt GU — Gangotri University. All rights reserved.</span>
+          <span>Built with care for the campus community.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FEED VIEW -->
+  <div class="view" id="view-feed">
+    <div class="feed-layout">
+      <!-- Sidebar Filters -->
+      <aside class="feed-sidebar">
+        <div class="fs-section">
+          <div class="fs-label">Status</div>
+          <div class="filter-pills">
+            <button class="pill active" data-filter-type="status" data-val="all">All</button>
+            <button class="pill" data-filter-type="status" data-val="lost">Lost</button>
+            <button class="pill" data-filter-type="status" data-val="found">Found</button>
+          </div>
+        </div>
+        <div class="fs-section">
+          <div class="fs-label">Category</div>
+          <div class="filter-pills vertical">
+            <button class="pill active" data-filter-type="cat" data-val="all">All Categories</button>
+            <button class="pill" data-filter-type="cat" data-val="electronics">Electronics</button>
+            <button class="pill" data-filter-type="cat" data-val="accessories">Accessories</button>
+            <button class="pill" data-filter-type="cat" data-val="documents">Documents</button>
+            <button class="pill" data-filter-type="cat" data-val="clothing">Clothing</button>
+            <button class="pill" data-filter-type="cat" data-val="bags">Bags</button>
+            <button class="pill" data-filter-type="cat" data-val="keys">Keys</button>
+            <button class="pill" data-filter-type="cat" data-val="other">Other</button>
+          </div>
+        </div>
+        <div class="fs-section">
+          <div class="fs-label">Urgency</div>
+          <div class="filter-pills vertical">
+            <button class="pill active" data-filter-type="urgency" data-val="all">All</button>
+            <button class="pill" data-filter-type="urgency" data-val="high">🔴 High</button>
+            <button class="pill" data-filter-type="urgency" data-val="medium">🟡 Medium</button>
+            <button class="pill" data-filter-type="urgency" data-val="low">🟢 Low</button>
+          </div>
+        </div>
+        <div class="fs-section">
+          <div class="fs-label">Sort By</div>
+          <select class="fs-select" id="sortSelect" onchange="applyFilters()">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="urgency">By Urgency</option>
+          </select>
+        </div>
+      </aside>
+
+      <!-- Feed Main -->
+      <main class="feed-main">
+        <div class="feed-topbar">
+          <div class="feed-search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="feedSearch" class="feed-search" placeholder="Search items, locations, descriptions…" oninput="applyFilters()" />
+          </div>
+          <div class="feed-count" id="feedCount">Showing all items</div>
+          <button class="btn btn-primary btn-sm" onclick="showPostModal()">+ Post Item</button>
+        </div>
+        <div class="feed-grid" id="feedGrid"></div>
+        <div class="feed-empty hidden" id="feedEmpty">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-title">No items found</div>
+          <div class="empty-desc">Try adjusting your filters or search terms</div>
+          <button class="btn btn-primary" onclick="resetFilters()">Clear Filters</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div class="view" id="view-dashboard">
+    <div class="dash-layout">
+      <aside class="dash-sidebar">
+        <div class="dash-user">
+          <div class="dash-avatar">AR</div>
+          <div>
+            <div class="dash-name">Arjun Rawat</div>
+            <div class="dash-role">Verified Student</div>
+          </div>
+        </div>
+        <nav class="dash-nav">
+          <button class="dash-nav-item active" data-panel="overview">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Overview
+          </button>
+          <button class="dash-nav-item" data-panel="my-posts">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            My Posts
+          </button>
+          <button class="dash-nav-item" data-panel="saved">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            Saved Items
+          </button>
+          <button class="dash-nav-item" data-panel="trust">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Trust Score
+          </button>
+          <button class="dash-nav-item" data-panel="notifications">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            Notifications
+          </button>
+        </nav>
+      </aside>
+      <main class="dash-main" id="dashMain"></main>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD VIEW -->
+  <div class="view" id="view-leaderboard">
+    <div class="container" style="padding-top:6rem;padding-bottom:4rem;">
+      <div class="section-header center" style="margin-bottom:3rem;">
+        <div>
+          <div class="section-eyebrow">Community Heroes</div>
+          <h2 class="section-title">Campus Leaderboard</h2>
+          <p class="section-desc">Students who've made the biggest difference on campus</p>
+        </div>
+      </div>
+      <div id="leaderboardContent"></div>
+    </div>
+  </div>
+
+</div><!-- /site -->
+
+<!-- ============================================================
+     MODALS
+============================================================ -->
+
+<!-- ITEM DETAIL MODAL -->
+<div class="modal-overlay" id="itemModal" onclick="closeItemModal(event)">
+  <div class="modal-box" id="itemModalBox">
+    <button class="modal-close" onclick="closeItemModal()">×</button>
+    <div id="itemModalContent"></div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal" onclick="closeAuthModal(event)">
+  <div class="modal-box modal-sm">
+    <button class="modal-close" onclick="closeAuthModal()">×</button>
+    <div id="authModalContent"></div>
+  </div>
+</div>
+
+<!-- POST ITEM MODAL -->
+<div class="modal-overlay" id="postModal" onclick="closePostModal(event)">
+  <div class="modal-box modal-md">
+    <button class="modal-close" onclick="closePostModal()">×</button>
+    <div id="postModalContent"></div>
+  </div>
+</div>
+
+<!-- CLAIM MODAL -->
+<div class="modal-overlay" id="claimModal" onclick="closeClaimModal(event)">
+  <div class="modal-box modal-sm">
+    <button class="modal-close" onclick="closeClaimModal()">×</button>
+    <div id="claimModalContent"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-nav">
+  <button class="mn-item" onclick="showView('landing')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+  </button>
+  <button class="mn-item" onclick="showView('feed')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    <span>Feed</span>
+  </button>
+  <button class="mn-item mn-post" onclick="showPostModal()">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    <span>Post</span>
+  </button>
+  <button class="mn-item" onclick="toggleNotifications()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    <span>Alerts</span>
+  </button>
+  <button class="mn-item" onclick="showView('dashboard')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>Profile</span>
+  </button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
